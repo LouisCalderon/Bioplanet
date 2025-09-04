@@ -4,6 +4,7 @@ import './globals.css'
 import { QueryProvider } from '@/components/QueryProvider'
 import { ThemeScript } from '@/components/ThemeScript'
 import { CartProvider } from '@/contexts/CartContext'
+import { SpeedInsights } from '@vercel/speed-insights/next'
 
 const inter = Inter({ subsets: ['latin'] })
 
@@ -26,6 +27,7 @@ export default function RootLayout({
             {children}
           </CartProvider>
         </QueryProvider>
+        <SpeedInsights />
       </body>
     </html>
   )
