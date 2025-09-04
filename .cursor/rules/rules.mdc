@@ -1,0 +1,70 @@
+---
+description: "Project Standards for Next.js + TypeScript + Tailwind + TanStack Query + Supabase"
+globs:
+  - "app/**/*"
+  - "components/**/*"
+  - "lib/**/*"
+  - "services/**/*"
+  - "styles/**/*"
+alwaysApply: true
+---
+
+# 📌 Project Rules
+
+## 1. Language & Framework
+- Always use **TypeScript** (never JavaScript).
+- Code must be compatible with **Next.js App Router**.
+- Organize routes under the `app/` directory.
+
+## 2. Styling
+- Use **Tailwind CSS** exclusively for styling.
+- Do not use inline CSS or other CSS frameworks.
+- Keep Tailwind classes clean and organized.
+
+## 3. Data Layer
+- Use **TanStack Query (React Query)** for all fetching and caching.
+- Handle query states properly: `loading`, `error`, `success`.
+- No direct `fetch` calls inside components—abstract them into `services/`.
+
+## 4. Backend & Auth
+- Use **Supabase SDK** for:
+  - Authentication
+  - Database queries
+  - File storage
+- All Supabase calls must be typed with TypeScript interfaces.
+- Create and export Supabase client in `lib/supabaseClient.ts`.
+
+## 5. React Best Practices
+- Use **functional components** and hooks only.
+- No class components.
+- Keep components small, reusable, and stateless when possible.
+
+## 6. Code Style & Linting
+- Follow **ESLint + Prettier** conventions.
+- Consistent import order:
+  1. External libraries
+  2. Internal modules
+  3. Styles (Tailwind/global CSS)
+
+## 7. Naming Conventions
+- Variables & functions → **camelCase** (English only).
+- React components → **PascalCase**.
+- Files:
+  - Components → `PascalCase.tsx`
+  - Utils/services → `camelCase.ts`
+
+## 8. Environment Variables
+- Access via `process.env`.
+- Never hardcode API keys or secrets in the codebase.
+- Document required `.env` variables.
+
+## 9. Project Structure
+- `app/` → Next.js routes & layouts
+- `components/` → Reusable UI
+- `lib/` → Utils & helpers (e.g. `supabaseClient.ts`)
+- `services/` → API and Supabase calls
+- `styles/` → Tailwind config and globals
+
+## 10. Documentation & Comments
+- Only comment **complex logic**.
+- Avoid redundant comments—code must be self-explanatory.
