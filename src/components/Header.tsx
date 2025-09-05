@@ -5,12 +5,15 @@ import Link from 'next/link'
 import { Search, ShoppingBag, Menu, X } from 'lucide-react'
 import { ThemeToggle } from './ThemeToggle'
 import { Cart } from './Cart'
+import UserMenu from './auth/UserMenu'
 import { useCart } from '@/contexts/CartContext'
+import { useAuth } from '@/stores/authStore'
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isCartOpen, setIsCartOpen] = useState(false)
   const { itemCount } = useCart()
+  const { isAuthenticated } = useAuth()
 
   const categories = [
     { name: 'Productos', href: '/products' },
@@ -58,6 +61,19 @@ export function Header() {
                 </span>
               )}
             </button>
+            
+            {/* Menú de usuario o botón de login */}
+            {isAuthenticated ? (
+              <UserMenu />
+            ) : (
+              <Link
+                href="/login"
+                className="text-sm font-medium text-foreground hover:text-muted-foreground transition-colors duration-300"
+              >
+                Iniciar Sesión
+              </Link>
+            )}
+            
             <ThemeToggle />
             <button
               className="md:hidden text-foreground hover:text-muted-foreground transition-colors duration-300"
@@ -82,6 +98,24 @@ export function Header() {
                   {category.name.toUpperCase()}
                 </Link>
               ))}
+              
+              {/* Enlace de login en móvil */}
+              <div className="pt-4 border-t border-border/50">
+                {isAuthenticated ? (
+                  <div className="flex flex-col space-y-2">
+                    <span className="text-sm text-muted-foreground">Sesión iniciada</span>
+                    <UserMenu />
+                  </div>
+                ) : (
+                  <Link
+                    href="/login"
+                    className="text-sm font-medium text-foreground hover:text-muted-foreground transition-colors duration-300"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    INICIAR SESIÓN
+                  </Link>
+                )}
+              </div>
             </nav>
           </div>
         )}
